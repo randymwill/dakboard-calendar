@@ -1888,7 +1888,10 @@ v1.17.0 traffic alerts update:
 
       async function fetchSchoolMenuForMonth(menuId, year, month) {
         let currentId = menuId;
-        for (let attempt = 0; attempt < 3 && currentId; attempt++) {
+        // The provider keeps a stable starting menu and links forward month by
+        // month. Allow a full school-year traversal so the dashboard does not
+        // stop loading menus once several months have passed.
+        for (let attempt = 0; attempt < 18 && currentId; attempt++) {
           const menu = await fetchSchoolMenu(currentId);
           if (menu.year === year && menu.month === month) return menu;
 
